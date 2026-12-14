@@ -32,8 +32,9 @@ section:nth-of-type(even) { background: var(--surface); }
 .navbar { position: sticky; top: 0; z-index: 20; background: rgba(245, 246, 242, .96); border-bottom: 1px solid var(--line); }
 .navbar.scrolled { box-shadow: 0 4px 16px rgba(29, 41, 37, .06); }
 .nav-container { min-height: 4.5rem; display: flex; align-items: center; gap: 2rem; }
-.nav-logo { color: var(--ink); font-size: 1.25rem; font-weight: 800; letter-spacing: -.06em; }
-.nav-logo span { color: var(--accent); }
+.nav-logo { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); font-size: 1.1rem; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+.nav-logo-mark { display: block; width: 34px; height: 34px; border-radius: 9px; }
+.nav-logo-text span { color: var(--accent); }
 .nav-links { display: flex; align-items: center; justify-content: center; gap: 1.35rem; list-style: none; margin-left: auto; }
 .nav-link { color: var(--ink-soft); font-size: .9rem; font-weight: 600; }
 .nav-link:hover, .nav-link.active-link { color: var(--accent); }
@@ -61,7 +62,8 @@ section:nth-of-type(even) { background: var(--surface); }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 .hero-card { padding: 1.6rem; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
 .card-header-badge { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4rem; }
-.avatar-badge { display: grid; place-items: center; width: 58px; height: 58px; border-radius: var(--radius-md); background: var(--accent); color: #fff; font-size: 1.25rem; font-weight: 800; }
+.avatar-badge { display: block; object-fit: cover; }
+.avatar-badge:not(img) { display: grid; place-items: center; width: 58px; height: 58px; border-radius: var(--radius-md); background: var(--accent); color: #fff; font-size: 1.25rem; font-weight: 800; }
 .tech-tag { padding: .3rem .6rem; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent); font: .75rem var(--font-mono); }
 .card-details h3 { font-size: 1.25rem; }
 .card-details p { color: var(--muted); font-size: .9rem; }
@@ -130,6 +132,10 @@ section:nth-of-type(even) { background: var(--surface); }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-container { gap: 1rem; }
   .nav-links { gap: .8rem; }
+  .nav-logo-text { display: none; }
+}
+@media (max-width: 720px) {
+  .nav-logo-text { display: inline; }
 }
 @media (max-width: 720px) {
   section { padding: 3.8rem 0; }
