@@ -181,11 +181,13 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
   const link = gallery.querySelector('.project-shot');
   const main = link.querySelector('img');
   const thumbs = gallery.querySelectorAll('.project-thumbs button');
+  const caption = gallery.querySelector('[data-caption]');
   thumbs.forEach((thumb) => {
     thumb.addEventListener('click', () => {
       main.src = thumb.dataset.src;
       main.alt = thumb.dataset.alt;
       link.href = thumb.dataset.src;
+      if (caption && thumb.dataset.caption) caption.textContent = thumb.dataset.caption;
       thumbs.forEach((t) => t.setAttribute('aria-pressed', String(t === thumb)));
     });
   });
