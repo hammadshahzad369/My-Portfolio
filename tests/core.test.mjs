@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {youtubeId,safeImage,readingTime,validatePost} from '../blog/core.js';
+import {youtubeId,safeImage,readingTime,validatePost,imageLine} from '../blog/core.js';
 test('YouTube URLs are restricted to real HTTPS YouTube hosts and IDs',()=>{
  for(const url of ['https://youtu.be/dQw4w9WgXcQ','https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5','https://youtube.com/shorts/dQw4w9WgXcQ'])assert.equal(youtubeId(url),'dQw4w9WgXcQ');
  for(const url of ['javascript:alert(1)','https://youtube.com.evil.test/watch?v=dQw4w9WgXcQ','http://youtu.be/dQw4w9WgXcQ','https://youtu.be/invalid'])assert.equal(youtubeId(url),'');
@@ -12,3 +12,7 @@ test('post validation catches invalid article data',()=>{
  for(const patch of [{title:''},{body:''},{status:'private'},{youtubeUrl:'https://evil.test/a'},{coverUrl:'http://example.com/x'},{excerpt:'a'.repeat(401)}])assert.throws(()=>validatePost({...p,...patch}));
 });
 test('reading time rounds up',()=>assert.equal(readingTime('word '.repeat(201)),2));
+test('image lines need an HTTPS URL',()=>{
+ assert.deepEqual(imageLine('![With a friend](https://example.com/a.webp)'),{caption:'With a friend',src:'https://example.com/a.webp'});
+ for(const l of ['![x](javascript:alert(1))','![x](http://example.com/a.jpg)','text ![x](https://example.com/a.jpg)','plain line'])assert.equal(imageLine(l),null);
+});
