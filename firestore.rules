@@ -12,7 +12,7 @@ service cloud.firestore {
         && p.body is string && p.body.size() > 0 && p.body.size() <= 80000
         && p.category is string && p.category.size() > 0 && p.category.size() <= 60
         && p.coverUrl is string && p.coverUrl.size() <= 2048
-        && (p.coverUrl == '' || p.coverUrl.matches('https://.*'))
+        && (p.coverUrl == '' || p.coverUrl.matches('https://.*') || p.coverUrl.matches('img:[A-Za-z0-9]{1,40}'))
         && p.youtubeUrl is string && p.youtubeUrl.size() <= 2048
         && p.status in ['draft','published'] && p.authorId is string
         && p.createdAt is timestamp && p.updatedAt == request.time;
@@ -20,6 +20,19 @@ service cloud.firestore {
     match /admins/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;
       allow list, create, update, delete: if false;
+    }
+    // Photos uploaded from the admin page, stored as compressed data URLs.
+    match /images/{imageId} {
+      allow get: if true;
+      allow list, update: if false;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['data','authorId','createdAt'])
+        && request.resource.data.data is string
+        && request.resource.data.data.size() <= 950000
+        && request.resource.data.data.matches('data:image/(webp|jpeg|png);base64,.*')
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.createdAt == request.time;
+      allow delete: if isAdmin();
     }
     match /posts/{postId} {
       allow read: if resource.data.status == 'published' || isAdmin();

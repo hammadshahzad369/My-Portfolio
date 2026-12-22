@@ -41,7 +41,7 @@ Apne computer ke browser mein localhost port 8000 kholein. Files double-click ka
 
 1. **New article** select karein.
 2. Title, summary, category aur body likhein. Body mein `# Heading`, `## Subheading`, `### Smaller heading` aur `- bullet` supported hain. Raw HTML execute nahi hota; full rich-text Markdown editor nahi hai.
-3. Cover image ke liye publicly accessible **HTTPS image URL** paste karein. Is version mein local photo/file upload aur Firebase Storage nahi hai; blog text Firestore mein upload hota hai. Is se Storage billing setup ki zaroorat nahi padti.
+3. Cover ke liye **Choose cover photo** dabayein aur computer se photo select karein (ya HTTPS image URL paste karein). Article ke andar photos ke liye **Add photos to article** dabayein; har photo ki line `![Write a caption here](img:…)` ban jati hai, "Write a caption here" ki jagah caption likhein. Photos browser mein chhoti (compress) ho kar Firestore ki `images` collection mein save hoti hain, is liye Firebase Storage ya billing ki zaroorat nahi. **Zaroori:** is feature ke baad `firestore.rules` ka naya text Firebase Console → Firestore → Rules mein paste karke Publish karein, warna upload par "Permission denied" aayega.
 4. YouTube ka `watch?v=...`, `youtu.be/...` ya `/shorts/...` URL paste karein. Safe YouTube embed article ke neeche dikhega. Kuch videos owner ki embedding restriction ki wajah se nahi chalti.
 5. **Preview** dekhein. **Draft** select karke save karein: visitors ko nahi dikhega.
 6. Edit karke visibility **Published** karein aur save karein. `/blog.html` par visitor article read, search, category filter aur link copy kar sakta hai.

@@ -11,4 +11,4 @@ Static portfolio with a Firebase Authentication + Cloud Firestore blog. Visitors
 
 **Existing site:** https://hammadshahzad.vercel.app/ — the new `/blog.html` and `/admin.html` routes require deployment of these changes and Firebase setup.
 
-Articles use plain text with headings/bullets and HTTPS image URLs. There is no arbitrary HTML rendering, visitor signup, or image-file storage dependency.
+Articles use plain text with headings/bullets and photos. Admins can pick photos from their computer: they are compressed in the browser and stored in the Firestore `images` collection (no Firebase Storage needed), or an HTTPS image URL can be used. There is no arbitrary HTML rendering or visitor signup. After changing `firestore.rules`, publish them in the Firebase console.
