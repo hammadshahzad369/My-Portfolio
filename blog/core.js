@@ -24,11 +24,27 @@ export function validatePost(p) {
   return p;
 }
 // Render text with DOM APIs: stored HTML is never executed.
+// A line like ![Caption](https://example.com/photo.jpg) becomes a captioned photo.
+export function imageLine(line) {
+  const m = line.trim().match(/^!\[([^\]]*)\]\((\S+)\)$/);
+  if (!m) return null;
+  const src = safeImage(m[2]);
+  return src ? { caption: m[1].trim(), src } : null;
+}
 export function renderBody(root, body) {
   root.replaceChildren();
   for (const line of body.split('\n')) {
+    const image = imageLine(line);
+    if (image) {
+      const figure = document.createElement('figure'); figure.className = 'article-figure';
+      const img = document.createElement('img'); img.src = image.src; img.alt = image.caption; img.loading = 'lazy'; img.decoding = 'async';
+      figure.append(img);
+      if (image.caption) { const cap = document.createElement('figcaption'); cap.textContent = image.caption; figure.append(cap); }
+      root.append(figure);
+      continue;
+    }
     const heading = line.match(/^(#{1,3})\s+(.+)/);
-    const el = document.createElement(heading ? `h${heading[1].length + 1}` : line.startsWith('- ') ? 'p' : 'p');
+    const el = document.createElement(heading ? `h${heading[1].length + 1}` : 'p');
     el.textContent = heading ? heading[2] : line.startsWith('- ') ? `• ${line.slice(2)}` : line;
     root.append(el);
   }
