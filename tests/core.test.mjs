@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {youtubeId,safeImage,readingTime,validatePost,imageLine} from '../blog/core.js';
+import {youtubeId,safeImage,readingTime,validatePost,imageLine,safeLink} from '../blog/core.js';
 test('YouTube URLs are restricted to real HTTPS YouTube hosts and IDs',()=>{
  for(const url of ['https://youtu.be/dQw4w9WgXcQ','https://www.youtube.com/watch?v=dQw4w9WgXcQ&t=5','https://youtube.com/shorts/dQw4w9WgXcQ'])assert.equal(youtubeId(url),'dQw4w9WgXcQ');
  for(const url of ['javascript:alert(1)','https://youtube.com.evil.test/watch?v=dQw4w9WgXcQ','http://youtu.be/dQw4w9WgXcQ','https://youtu.be/invalid'])assert.equal(youtubeId(url),'');
@@ -22,4 +22,9 @@ test('uploaded photo references are accepted, lookalikes are not',()=>{
  assert.deepEqual(imageLine('![Team](img:AbC123)'),{caption:'Team',src:'img:AbC123'});
  const p={title:'Hello',excerpt:'Summary',body:'Article',category:'Code',coverUrl:'img:AbC123',youtubeUrl:'',status:'draft'};
  assert.equal(validatePost(p),p);
+});
+test('links must be https or mailto',()=>{
+ assert.equal(safeLink('https://unsak.vercel.app/'),'https://unsak.vercel.app/');
+ assert.equal(safeLink('mailto:a@b.com'),'mailto:a@b.com');
+ for(const bad of ['javascript:alert(1)','http://x.com','data:text/html,x'])assert.equal(safeLink(bad),'');
 });

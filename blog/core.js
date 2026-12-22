@@ -42,6 +42,25 @@ export function imageLine(line) {
   const src = safeImage(m[2]);
   return src ? { caption: m[1].trim(), src } : null;
 }
+export function safeLink(value) {
+  try { const u = new URL(value); return ['https:', 'mailto:'].includes(u.protocol) ? u.href : ''; } catch { return ''; }
+}
+// Inline [text](https://link) and **bold**, built as DOM nodes (no HTML parsing).
+export function appendInline(el, text) {
+  const pattern = /\[([^\]]+)\]\(([^\s)]+)\)|\*\*([^*]+)\*\*/g;
+  let last = 0, m;
+  while ((m = pattern.exec(text))) {
+    el.append(text.slice(last, m.index));
+    if (m[3] !== undefined) { const b = document.createElement('strong'); b.textContent = m[3]; el.append(b); }
+    else if (safeLink(m[2])) {
+      const a = document.createElement('a'); a.textContent = m[1]; a.href = safeLink(m[2]);
+      if (a.href.startsWith('https:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      el.append(a);
+    } else el.append(m[0]);
+    last = pattern.lastIndex;
+  }
+  el.append(text.slice(last));
+}
 export function renderBody(root, body) {
   root.replaceChildren();
   for (const line of body.split('\n')) {
@@ -56,7 +75,7 @@ export function renderBody(root, body) {
     }
     const heading = line.match(/^(#{1,3})\s+(.+)/);
     const el = document.createElement(heading ? `h${heading[1].length + 1}` : 'p');
-    el.textContent = heading ? heading[2] : line.startsWith('- ') ? `• ${line.slice(2)}` : line;
+    appendInline(el, heading ? heading[2] : line.startsWith('- ') ? `• ${line.slice(2)}` : line);
     root.append(el);
   }
 }
