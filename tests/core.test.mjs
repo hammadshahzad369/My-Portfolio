@@ -16,3 +16,10 @@ test('image lines need an HTTPS URL',()=>{
  assert.deepEqual(imageLine('![With a friend](https://example.com/a.webp)'),{caption:'With a friend',src:'https://example.com/a.webp'});
  for(const l of ['![x](javascript:alert(1))','![x](http://example.com/a.jpg)','text ![x](https://example.com/a.jpg)','plain line'])assert.equal(imageLine(l),null);
 });
+test('uploaded photo references are accepted, lookalikes are not',()=>{
+ assert.equal(safeImage('img:AbC123xyz'),'img:AbC123xyz');
+ for(const bad of ['img:','img:../x','img:a b','img:'+'a'.repeat(41)])assert.equal(safeImage(bad),'');
+ assert.deepEqual(imageLine('![Team](img:AbC123)'),{caption:'Team',src:'img:AbC123'});
+ const p={title:'Hello',excerpt:'Summary',body:'Article',category:'Code',coverUrl:'img:AbC123',youtubeUrl:'',status:'draft'};
+ assert.equal(validatePost(p),p);
+});

@@ -1,6 +1,6 @@
-import { connect } from './firebase.js';
+import { connect, imageLoader } from './firebase.js';
 import { element, articleView, dateText } from './view.js';
-import { readingTime, safeImage } from './core.js';
+import { readingTime, safeImage, setImageSource, setImageResolver } from './core.js';
 const $=s=>document.querySelector(s);
 const message=$('#message'); let posts=[], visible=6;
 function render() {
@@ -9,7 +9,7 @@ function render() {
   $('#posts').replaceChildren();
   for (const p of filtered.slice(0,visible)) {
     const card=element('article','','post-card'); const url=`/blog.html?post=${encodeURIComponent(p.id)}`;
-    if(safeImage(p.coverUrl)){const image=element('img');image.src=safeImage(p.coverUrl);image.alt='';image.loading='lazy';card.append(image);}
+    if(safeImage(p.coverUrl)){const image=element('img');setImageSource(image,safeImage(p.coverUrl));image.alt='';image.loading='lazy';card.append(image);}
     const copy=element('div','','post-copy');const h=element('h2'); const a=element('a',p.title);a.href=url;h.append(a);
     const link=element('a','Read article →','tag');link.href=url;
     copy.append(element('span',p.category,'tag'),h,element('p',p.excerpt,'muted'),element('p',`${dateText(p)} · ${readingTime(p.body)} min read`,'meta'),link);card.append(copy);$('#posts').append(card);
@@ -19,7 +19,7 @@ function render() {
 }
 $('#search').addEventListener('input',()=>{visible=6;render();});$('#category').addEventListener('change',()=>{visible=6;render();});$('#more').onclick=()=>{visible+=6;render();};
 try {
-  const {store:s,db}=await connect();const id=new URLSearchParams(location.search).get('post');
+  const {store:s,db}=await connect();setImageResolver(imageLoader(s,db));const id=new URLSearchParams(location.search).get('post');
   if(id){
     $('#listing').hidden=true;
     const snap=await s.getDoc(s.doc(db,'posts',id));

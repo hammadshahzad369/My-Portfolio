@@ -8,9 +8,20 @@ export function youtubeId(value) {
     return /^[\w-]{11}$/.test(id || '') ? id : '';
   } catch { return ''; }
 }
+// Photos uploaded from the admin page are stored in Firestore and referenced as img:<id>.
+export const UPLOAD_REF = /^img:[A-Za-z0-9]{1,40}$/;
 export function safeImage(value) {
   if (!value) return '';
+  if (UPLOAD_REF.test(value)) return value;
   try { const u = new URL(value); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; }
+}
+let resolver = null;
+export function setImageResolver(fn) { resolver = fn; }
+// Set an <img> source; uploaded photos are fetched through the resolver.
+export function setImageSource(img, src) {
+  if (!UPLOAD_REF.test(src)) { img.src = src; return; }
+  if (!resolver) return;
+  resolver(src.slice(4)).then(url => { if (url) img.src = url; }).catch(() => {});
 }
 export function readingTime(body) { return Math.max(1, Math.ceil(body.trim().split(/\s+/).filter(Boolean).length / 200)); }
 export function validatePost(p) {
@@ -18,7 +29,7 @@ export function validatePost(p) {
   if (!p.excerpt.trim() || p.excerpt.length > 400) throw Error('Summary is required (maximum 400 characters).');
   if (!p.body.trim() || p.body.length > 80000) throw Error('Article is required (maximum 80,000 characters).');
   if (!p.category.trim() || p.category.length > 60) throw Error('Category is required (maximum 60 characters).');
-  if (p.coverUrl && !safeImage(p.coverUrl)) throw Error('Cover image must be an HTTPS URL.');
+  if (p.coverUrl && !safeImage(p.coverUrl)) throw Error('Cover image must be an uploaded photo or an HTTPS URL.');
   if (p.youtubeUrl && !youtubeId(p.youtubeUrl)) throw Error('Enter a valid YouTube video URL.');
   if (!['draft','published'].includes(p.status)) throw Error('Invalid status.');
   return p;
@@ -37,7 +48,7 @@ export function renderBody(root, body) {
     const image = imageLine(line);
     if (image) {
       const figure = document.createElement('figure'); figure.className = 'article-figure';
-      const img = document.createElement('img'); img.src = image.src; img.alt = image.caption; img.loading = 'lazy'; img.decoding = 'async';
+      const img = document.createElement('img'); setImageSource(img, image.src); img.alt = image.caption; img.loading = 'lazy'; img.decoding = 'async';
       figure.append(img);
       if (image.caption) { const cap = document.createElement('figcaption'); cap.textContent = image.caption; figure.append(cap); }
       root.append(figure);
