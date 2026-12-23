@@ -97,6 +97,8 @@ section:nth-of-type(even) { background: var(--surface); }
 .timeline-title { font-size: 1.05rem; }
 .timeline-date { color: var(--accent); font-size: .82rem; font-weight: 700; }
 .timeline-institution { margin: .2rem 0 .5rem; color: var(--ink-soft); font-weight: 700; }
+.timeline-institution-logo { display: flex; align-items: center; gap: .75rem; margin: .6rem 0 .7rem; }
+.timeline-institution-logo img { width: auto; height: 56px; border-radius: var(--radius-sm); }
 .timeline-details-label { color: var(--muted); font-size: .78rem; font-weight: 800; text-transform: uppercase; }
 .timeline-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
