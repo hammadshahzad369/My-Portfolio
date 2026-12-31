@@ -88,7 +88,10 @@ section:nth-of-type(even) { background: var(--surface); }
 .skill-category-header i { color: var(--accent); }
 .skills-pill-list { display: flex; flex-wrap: wrap; gap: .5rem; }
 .skill-pill, .badge-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .4rem .65rem; border-radius: var(--radius-sm); background: var(--bg); color: var(--ink-soft); font-size: .85rem; }
+.skill-pill { position: relative; padding: .5rem .9rem; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(#fff, var(--surface-muted)); font-weight: 600; box-shadow: inset 0 1px 0 #fff, 0 2px 0 var(--line), 0 3px 6px rgba(29, 41, 37, .08); cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; transition: transform .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease; }
 .skill-pill i { color: var(--accent); }
+.skill-pill:is(:hover, .zoomed) { z-index: 1; border-color: var(--accent); color: var(--accent); transform: scale(1.12); box-shadow: inset 0 1px 0 #fff, 0 2px 0 var(--line), 0 8px 18px rgba(40, 114, 87, .22); }
+.skill-pill:active { transform: scale(1.05); }
 .education-timeline { display: grid; gap: .85rem; max-width: 850px; margin: auto; }
 .timeline-item { display: grid; grid-template-columns: 42px 1fr; align-items: start; gap: .8rem; }
 .timeline-marker { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); }
