@@ -192,3 +192,14 @@ document.querySelectorAll('[data-gallery]').forEach((gallery) => {
     });
   });
 });
+
+/* Touch screens have no hover, so a tap zooms the skill bubble instead. */
+if (window.matchMedia('(hover: none)').matches) {
+  document.addEventListener('click', (event) => {
+    const tapped = event.target.closest('.skill-pill');
+    document.querySelectorAll('.skill-pill.zoomed').forEach((pill) => {
+      if (pill !== tapped) pill.classList.remove('zoomed');
+    });
+    if (tapped) tapped.classList.toggle('zoomed');
+  });
+}
